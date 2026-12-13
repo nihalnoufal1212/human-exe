@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10140f">
+  <meta name="description" content="Run a questionable diagnostic on your human operating system.">
+  <title>HUMAN.EXE — Human diagnostics</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Human.exe home"><span class="brand-mark">H<span>.</span></span><span>HUMAN<span class="muted">.EXE</span></span></a>
+    <div class="top-meta"><span class="live-dot"></span> DIAGNOSTIC SYSTEM <span class="version">v1.0.4</span></div>
+  </header>
+  <main id="app" class="shell">
+    <section id="home" class="screen active">
+      <div class="eyebrow"><span class="tiny-square"></span> AN UNNECESSARILY DETAILED HUMAN SCAN</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="micro mono">UNKNOWN ORGANISM DETECTED / HUMAN OS IDENTIFIED</div>
+          <h1>Your brain<br>is running <em>something.</em></h1>
+          <p class="lead">Let's find out what. A mildly invasive diagnostic for your very normal, definitely functioning human operating system.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="startBtn">RUN HUMAN DIAGNOSTICS <span>↗</span></button><span class="duration mono">≈ 3 MINUTES · 24 QUESTIONS</span></div>
+          <div class="privacy-note"><span>◈</span> No account. No uploads. Your answers stay in this browser.</div>
+          <button class="text-btn module-link" id="openExtras">[ OPEN EXTRA MODULES ] →</button>
+        </div>
+        <div class="terminal-card">
+          <div class="terminal-head"><div class="window-dots"><i></i><i></i><i></i></div><span>human_core.exe — terminal</span><span class="terminal-status">ONLINE</span></div>
+          <div class="terminal-body mono">
+            <p class="dim">boot_sequence initiated...</p>
+            <p><b>&gt;</b> loading behavioural modules<span class="ok"> [OK]</span></p>
+            <p><b>&gt;</b> checking background processes<span class="ok"> [OK]</span></p>
+            <p><b>&gt;</b> detecting unusual tendencies<span class="warn"> [UNKNOWN]</span></p>
+            <p><b>&gt;</b> human status: <span class="ok">technically operational</span></p>
+            <div class="terminal-rule"></div>
+            <p class="dim">READY WHEN YOU ARE<span class="cursor">_</span></p>
+          </div>
+          <div class="terminal-foot"><span>LOCAL PROCESSING ENABLED</span><span>● SECURE-ish</span></div>
+        </div>
+      </div>
+      <div class="home-bottom">
+        <div><span class="stat-big">08</span><span class="stat-label">SYSTEM METRICS</span></div>
+        <div><span class="stat-big">24</span><span class="stat-label">ODD QUESTIONS</span></div>
+        <div><span class="stat-big">∞</span><span class="stat-label">POSSIBLE EXCUSES</span></div>
+        <p class="disclaimer">For entertainment only. Not science, therapy, or an actual operating system diagnostic.</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="quiz-top"><div class="eyebrow"><span class="tiny-square"></span> LIVE DIAGNOSTIC / <span id="qCategory">COGNITIVE PATTERNS</span></div><button class="text-btn" id="exitQuiz">EXIT SCAN ×</button></div>
+      <div class="progress-wrap"><div class="progress-meta mono"><span id="progressText">QUESTION 01 / 24</span><span id="progressPct">04%</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+      <div class="question-area">
+        <div class="question-index mono" id="qIndex">INPUT_001</div>
+        <h2 id="questionText">Question goes here?</h2>
+        <p class="question-hint" id="questionHint">Choose the answer that feels most like you.</p>
+        <div id="answerArea" class="answer-grid"></div>
+      </div>
+      <div class="quiz-bottom"><button class="text-btn" id="backBtn">← PREVIOUS</button><span class="mono" id="answerStatus">SELECT ONE TO CONTINUE</span><button class="btn btn-primary" id="nextBtn" disabled>CONTINUE ↗</button></div>
+    </section>
+
+    <section id="scan" class="screen">
+      <div class="scan-center">
+        <div class="scan-orbit"><div class="scan-core">H<span>.</span></div><i></i><b></b></div>
+        <div class="eyebrow">DIAGNOSTIC ENGINE / RUNNING</div>
+        <h2 id="scanTitle">Reading the human...</h2>
+        <p class="lead small" id="scanSub">Please remain approximately human.</p>
+        <div class="scan-log mono" id="scanLog"></div>
+        <div class="progress-track scan-progress"><div id="scanBar"></div></div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="result-top"><div class="eyebrow"><span class="tiny-square"></span> DIAGNOSTIC COMPLETE / REPORT GENERATED</div><button class="text-btn" id="restartTop">RUN AGAIN ↻</button></div>
+      <div class="result-hero">
+        <div class="result-kicker mono">PRIMARY CLASSIFICATION // <span id="resultCode">HX-0000</span></div>
+        <div class="result-archetype" id="resultArchetype">OVERTHINKER<span>.EXE</span></div>
+        <p id="resultTagline" class="result-tagline">Too many background processes. Not enough RAM.</p>
+        <div class="result-stamp mono"><span class="live-dot"></span> SYSTEM STATUS: FUNCTIONAL-ISH</div>
+      </div>
+      <div class="report-grid">
+        <article class="panel stats-panel">
+          <div class="panel-head"><span>01 / SYSTEM METRICS</span><span class="panel-chip">8 ATTRIBUTES</span></div>
+          <div id="statsList" class="stats-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><span>02 / DETECTED BUGS</span><span class="panel-chip">KNOWN ISSUES</span></div>
+          <div id="bugsList" class="list-content"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><span>03 / SPECIAL ABILITIES</span><span class="panel-chip">UNLOCKED</span></div>
+          <div id="abilitiesList" class="list-content"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><span>04 / BACKGROUND PROCESSES</span><span class="panel-chip">CURRENTLY RUNNING</span></div>
+          <div id="processList" class="process-list"></div>
+        </article>
+        <article class="panel patch-panel">
+          <div class="panel-head"><span>05 / PATCH NOTES</span><span class="panel-chip">LATEST BUILD</span></div>
+          <div id="patchNotes" class="list-content"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><span>06 / ACHIEVEMENTS</span><span class="panel-chip">BADGES</span></div>
+          <div id="achievements" class="achievement-list"></div>
+        </article>
+      </div>
+      <div class="result-actions">
+        <div><div class="eyebrow">YOUR REPORT IS READY</div><h3>Show the internet<br>what's running.</h3><p class="muted">Your answers aren't included in the share card.</p></div>
+        <div class="action-buttons"><button class="btn btn-primary" id="downloadBtn">DOWNLOAD REPORT ↓</button><button class="btn btn-secondary" id="shareBtn">SHARE REPORT ↗</button><button class="btn btn-ghost" id="copyLinkBtn">COPY RESULT LINK</button></div>
+      </div>
+      <div class="result-footer"><span class="mono">HUMAN.EXE // END OF REPORT</span><button class="text-btn" id="restartBottom">RE-RUN DIAGNOSTICS ↻</button></div>
+      <section class="addon-report">
+        <div class="eyebrow"><span class="tiny-square"></span> EXTENDED DIAGNOSTICS / BONUS OUTPUT</div>
+        <div class="report-grid">
+          <article class="panel"><div class="panel-head"><span>07 / BRAIN TASK MANAGER</span><span class="panel-chip">LIVE PROCESSES</span></div><div id="taskManager" class="process-list"></div></article>
+          <article class="panel"><div class="panel-head"><span>08 / PSYCHOLOGICAL BUG REPORT</span><span class="panel-chip">CRITICAL-ISH</span></div><div id="bugReport" class="list-content"></div></article>
+          <article class="panel"><div class="panel-head"><span>09 / SECRET ACHIEVEMENTS</span><span class="panel-chip">HIDDEN UNLOCKS</span></div><div id="secretAchievements" class="achievement-list"></div></article>
+        </div>
+        <div class="addon-actions">
+          <button class="btn btn-secondary" id="whatIfBtn">RUN WHAT IF...? MODE ↗</button>
+          <button class="btn btn-ghost" id="compatBtn">CHECK FRIEND COMPATIBILITY ↗</button>
+          <button class="btn btn-ghost" id="roastBtn">ROAST MY SYSTEM ↗</button>
+          <button class="btn btn-ghost" id="extrasFromResult">OPEN EXTRA MODULES ↗</button>
+        </div>
+      </section>
+    </section>
+    <section id="compare" class="screen">
+      <div class="eyebrow"><span class="tiny-square"></span> SYSTEM COMPARISON</div>
+      <h1>Two humans.<br><em>One questionable benchmark.</em></h1>
+      <p class="lead">Compare the report you opened with your own diagnostic. No compatibility claims. Just gloriously unnecessary stats.</p>
+      <div id="compareContent" class="panel compare-panel"></div>
+      <div class="panel compare-tools">
+        <div class="panel-head"><span>FRIEND COMPATIBILITY / LOCAL MATCH</span><span class="panel-chip">NO ACCOUNT REQUIRED</span></div>
+        <p class="muted">Paste a friend's HUMAN.EXE result link. Their answers are never requested; only the scores in their shared report are read.</p>
+        <label class="field-label" for="friendLink">FRIEND'S RESULT LINK</label>
+        <input id="friendLink" class="terminal-input" placeholder="Paste a HUMAN.EXE result link…">
+        <div class="addon-actions"><button class="btn btn-primary" id="checkFriend">RUN COMPATIBILITY ↗</button><button class="btn btn-secondary" id="roastFriend">ROAST BOTH SYSTEMS</button></div>
+        <div id="compatOutput" class="list-content"></div>
+      </div>
+      <button class="btn btn-primary" id="compareStart">RUN YOUR OWN DIAGNOSTICS ↗</button>
+    </section>
+    <section id="whatif" class="screen">
+      <div class="result-top"><div class="eyebrow"><span class="tiny-square"></span> BONUS SIMULATION / WHAT IF...?</div><button class="text-btn" id="whatIfBack">← BACK TO REPORT</button></div>
+      <h1>Hypothetical<br><em>stress test.</em></h1>
+      <p class="lead">Five situations. No correct answers. Your responses generate a separate mini-diagnosis.</p>
+      <div class="panel mini-quiz-panel"><div class="progress-meta mono"><span id="whatIfProgress">SCENARIO 01 / 05</span><span id="whatIfPct">20%</span></div><div class="progress-track"><div id="whatIfBar"></div></div><div id="whatIfQuestion" class="mini-question"></div><div id="whatIfAnswers" class="answer-grid"></div><div class="quiz-bottom"><button class="text-btn" id="whatIfPrev">← PREVIOUS</button><span class="mono" id="whatIfStatus">SELECT ONE</span><button class="btn btn-primary" id="whatIfNext" disabled>CONTINUE ↗</button></div><div id="whatIfResult"></div></div>
+    </section>
+    <section id="extras" class="screen">
+      <div class="result-top"><div class="eyebrow"><span class="tiny-square"></span> HUMAN.EXE / EXTRA MODULES</div><button class="text-btn" id="extrasBack">← BACK</button></div>
+      <h1>Optional<br><em>side quests.</em></h1>
+      <p class="lead">The main diagnostic is complete. These highly unnecessary modules are available if you have time to waste.</p>
+      <div class="extra-grid">
+        <article class="panel extra-card"><div class="panel-head"><span>MODULE 01</span><span class="panel-chip">SOCIAL BATTERY</span></div><h2>Social.Battery.exe</h2><p>Find out how your social energy behaves in different environments.</p><button class="btn btn-secondary" data-extra="social">RUN MODULE ↗</button></article>
+        <article class="panel extra-card"><div class="panel-head"><span>MODULE 02</span><span class="panel-chip">DECISION SIMULATOR</span></div><h2>Decision.Timeout</h2><p>Five tiny decisions. An unnecessarily dramatic verdict.</p><button class="btn btn-secondary" data-extra="decision">RUN MODULE ↗</button></article>
+        <article class="panel extra-card"><div class="panel-head"><span>MODULE 03</span><span class="panel-chip">MIDNIGHT MODE</span></div><h2>Night.Processor</h2><p>Diagnose the thoughts that appear when you should be asleep.</p><button class="btn btn-secondary" data-extra="midnight">RUN MODULE ↗</button></article>
+        <article class="panel extra-card"><div class="panel-head"><span>MODULE 04</span><span class="panel-chip">SELF-SABOTAGE</span></div><h2>Biggest.Enemy.exe</h2><p>Identify the habit most likely to interrupt your own plans.</p><button class="btn btn-secondary" data-extra="enemy">RUN MODULE ↗</button></article>
+        <article class="panel extra-card"><div class="panel-head"><span>MODULE 05</span><span class="panel-chip">CLASSIFIED FILE</span></div><h2>Human.Dossier</h2><p>Generate a suspiciously official file on your human subject.</p><button class="btn btn-secondary" data-extra="dossier">GENERATE FILE ↗</button></article>
+      </div>
+      <div class="panel group-panel"><div class="panel-head"><span>GROUP.EXE / FRIEND GROUP DIAGNOSTIC</span><span class="panel-chip">2–8 HUMANS</span></div><h2>One group. Several questionable systems.</h2><p class="muted">Collect result links from friends and paste them below. Everything is processed in this browser. No shared database or account.</p><label class="field-label" for="groupLinks">PASTE ONE RESULT LINK PER LINE (INCLUDING YOUR OWN)</label><textarea id="groupLinks" class="terminal-input" rows="5" placeholder="https://your-site/#compare=...&#10;https://your-site/#compare=..."></textarea><div class="addon-actions"><button class="btn btn-primary" id="makeGroup">GENERATE GROUP REPORT ↗</button><button class="btn btn-ghost" id="copyMyLink">COPY MY RESULT LINK</button></div><div id="groupOutput"></div></div>
+      <div id="extraRunner" class="panel extra-runner" hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© HUMAN.EXE / BUILT FOR ENTERTAINMENT</span><span>YOUR BROWSER. YOUR ANSWERS. NO CLOUD.</span></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+</body>
+</html>
