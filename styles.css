@@ -25,3 +25,52 @@
 .group-member{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font:10px var(--mono)}
 .group-verdict{font-size:22px;color:var(--green);margin:20px 0 8px}
 @media(max-width:760px){.extra-grid{grid-template-columns:1fr}.addon-actions .btn{width:100%}.mini-question{font-size:20px}.group-member{flex-direction:column;gap:5px}}
+.footer-brand,
+.footer-about,
+.footer-credits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-about {
+  display: block;
+  max-width: 620px;
+  margin: 24px 0;
+}
+
+.footer-about p {
+  margin: 8px 0;
+  line-height: 1.7;
+}
+
+.footer-about .mono,
+.footer-credits {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.footer-credits a {
+  color: inherit;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.footer-credits a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .footer-brand,
+  .footer-credits {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-credits a {
+    margin: 0 16px 0 0;
+  }
+}
